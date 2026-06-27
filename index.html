@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup completo · Como ter o Claude como seu copiloto</title>
+<meta name="description" content="Do zero ao primeiro dashboard automático. Tudo o que você precisa instalar, criar e conectar — explicado passo a passo, para quem nunca usou Claude.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFFFFF;
+  --bg-dark: #0A0A0A;
+  --bg-light: #F5F5F5;
+  --ink: #0A0A0A;
+  --ink-soft: #1A1A1A;
+  --muted: #6B6B6B;
+  --muted-soft: #999999;
+  --line: #E0E0E0;
+  --line-strong: #0A0A0A;
+  --accent: #E8612C;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter Tight', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.55;
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.mono { font-family: 'Space Mono', monospace; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+.container--narrow { max-width: 960px; }
+
+a { color: inherit; text-decoration: none; border-bottom: 1px solid currentColor; transition: opacity 0.2s; }
+a:hover { opacity: 0.6; }
+
+/* TOP BAR */
+.topbar {
+  background: var(--bg-dark);
+  color: var(--bg);
+  padding: 18px 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+.topbar-left { color: var(--bg); }
+.topbar-right { color: var(--muted-soft); }
+
+/* HERO */
+.hero {
+  border-bottom: 1px solid var(--line-strong);
+  padding: 64px 0 72px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 64px;
+  align-items: end;
+}
+.kicker {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 32px;
+}
+.hero h1 {
+  font-weight: 500;
+  font-size: clamp(56px, 8.5vw, 120px);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+.hero .lead {
+  font-size: 17px;
+  line-height: 1.5;
+  margin-bottom: 22px;
+  max-width: 460px;
+}
+.hero .byline {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-top: 1px solid var(--line-strong);
+  padding-top: 14px;
+}
+
+/* TEASER BAND */
+.band {
+  border-bottom: 1px solid var(--line-strong);
+}
+.band-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.band-item {
+  padding: 32px 28px 36px;
+  border-right: 1px solid var(--line);
+}
+.band-item:last-child { border-right: none; }
+.band-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 14px;
+}
+.band-num {
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  display: block;
+  margin-bottom: 12px;
+  font-feature-settings: 'tnum';
+}
+.band-num small {
+  font-size: 24px;
+  font-weight: 400;
+  margin-left: 2px;
+  color: var(--muted);
+}
+.band-ctx {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* SECTION */
+section.block {
+  padding: 80px 0 72px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.block-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: end;
+  margin-bottom: 48px;
+}
+.block-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 18px;
+}
+.block-head h2 {
+  font-weight: 500;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.block-head .intro {
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 480px;
+}
+.block-head .intro strong { font-weight: 600; }
+
+/* OUTCOMES */
+.outcomes {
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.outcome {
+  padding: 32px 32px 28px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-light);
+}
+.outcome .tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 14px;
+}
+.outcome h3 {
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+}
+.outcome p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* CHECKLIST */
+.check-list {
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+.check-list li {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.check-list li .num {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+}
+.check-list li .name {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.check-list li .name small {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 12px;
+  letter-spacing: 0.02em;
+}
+.check-list li .status {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* STEPS */
+.steps {
+  border-top: 1px solid var(--line-strong);
+}
+.step {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 48px;
+  padding: 56px 0;
+  border-bottom: 1px solid var(--line);
+}
+.step:last-child { border-bottom: none; }
+.step .step-meta {
+  font-family: 'Space Mono', monospace;
+}
+.step .step-num {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 12px;
+}
+.step .step-time {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  margin-top: 14px;
+}
+.step h3 {
+  font-weight: 500;
+  font-size: clamp(28px, 3.4vw, 42px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin-bottom: 22px;
+  max-width: 720px;
+}
+.step p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  max-width: 720px;
+}
+.step ul {
+  list-style: none;
+  margin: 16px 0 22px;
+}
+.step ul li {
+  font-size: 15px;
+  padding: 8px 0 8px 28px;
+  position: relative;
+  line-height: 1.55;
+  border-bottom: 1px solid var(--line);
+}
+.step ul li::before {
+  content: '→';
+  position: absolute; left: 0; top: 8px;
+  color: var(--ink);
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+}
+.step ul li:last-child { border-bottom: none; }
+.step .note {
+  background: var(--bg-light);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--ink);
+  padding: 16px 20px;
+  margin: 20px 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.step .note strong {
+  font-weight: 700;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 11px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* DOWNLOAD LINKS */
+.dl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  margin-top: 18px;
+}
+.dl {
+  padding: 22px 24px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-light);
+}
+.dl-os {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+  display: block;
+}
+.dl-link {
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.dl-link::after {
+  content: '↗';
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  color: var(--accent);
+}
+.dl-meta {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+}
+
+/* PROMPT */
+.prompt {
+  background: var(--bg-dark);
+  color: var(--bg);
+  padding: 24px 28px 24px 56px;
+  margin: 22px 0;
+  position: relative;
+  font-family: 'Space Mono', monospace;
+  font-size: 13.5px;
+  line-height: 1.7;
+  letter-spacing: 0.02em;
+}
+.prompt::before {
+  content: '"';
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 500;
+  font-size: 56px;
+  line-height: 1;
+  position: absolute;
+  top: 12px; left: 18px;
+  color: var(--muted-soft);
+}
+.prompt-tag {
+  position: absolute;
+  top: 12px; right: 18px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted-soft);
+}
+
+/* MCP GRID */
+.mcp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  margin-top: 18px;
+}
+.mcp {
+  padding: 18px 22px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-light);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.mcp .mcp-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  width: 26px;
+  flex-shrink: 0;
+}
+.mcp .mcp-name {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.mcp .mcp-name small {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 8px;
+  letter-spacing: 0.02em;
+  display: block;
+  margin-top: 2px;
+}
+
+/* TIPS */
+.tips {
+  border-top: 1px solid var(--line-strong);
+  border-left: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.tip {
+  padding: 32px 32px 28px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-light);
+}
+.tip .tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+  display: block;
+}
+.tip h4 {
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  max-width: 360px;
+}
+.tip p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.tip p strong { font-weight: 600; }
+
+/* CODE BLOCK */
+.code {
+  background: var(--bg-dark);
+  color: var(--bg);
+  padding: 28px 32px;
+  margin: 24px 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  line-height: 1.85;
+  letter-spacing: 0.02em;
+  white-space: pre-wrap;
+  position: relative;
+}
+.code .comment { color: #6A6258; }
+.code .accent { color: var(--accent); }
+.code-tag {
+  position: absolute;
+  top: 14px; right: 22px;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted-soft);
+}
+code.inline {
+  font-family: 'Space Mono', monospace;
+  background: var(--bg-light);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 1px 6px;
+  font-size: 12px;
+}
+
+/* CTA */
+.cta {
+  background: var(--bg);
+  padding: 120px 0 96px;
+  position: relative;
+  border-top: 1px solid var(--line-strong);
+}
+.cta-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 80px;
+  align-items: end;
+}
+.cta h2 {
+  font-weight: 500;
+  font-size: clamp(40px, 5.6vw, 76px);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.cta h2 em { font-style: normal; color: var(--accent); }
+.cta .summary {
+  border-left: 1px solid var(--line-strong);
+  padding-left: 36px;
+}
+.cta .summary div {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  letter-spacing: 0.02em;
+}
+.cta .summary div span:first-child {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 10px;
+}
+.cta .summary div span:last-child {
+  color: var(--ink);
+  font-weight: 700;
+}
+.cta-mark {
+  position: absolute;
+  right: 32px; bottom: 32px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cta-sketch {
+  position: absolute;
+  left: 50%;
+  bottom: 60px;
+  transform: translateX(-50%);
+  width: 96px;
+  opacity: 0.65;
+}
+
+/* FOOTER */
+footer {
+  background: var(--bg-dark);
+  color: var(--bg);
+  padding: 56px 0 48px;
+}
+footer .foot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #B0AAA0;
+}
+footer .foot-grid b {
+  color: var(--bg);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 10px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-grid, .block-head, .cta-grid { grid-template-columns: 1fr; gap: 32px; }
+  .band-grid, .outcomes, .mcp-grid, .tips, .dl-grid { grid-template-columns: 1fr; }
+  .step { grid-template-columns: 1fr; gap: 16px; }
+  .step .step-meta { display: flex; gap: 18px; align-items: baseline; }
+  .step .step-time { margin-top: 0; }
+  .check-list li { grid-template-columns: 50px 1fr; gap: 16px; }
+  .check-list li .status { grid-column: 2; }
+  .topbar-inner { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .cta .summary { border-left: none; border-top: 1px solid var(--line-strong); padding: 24px 0 0; }
+  footer .foot-grid { grid-template-columns: 1fr; }
+  .container { padding: 0 24px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-left">— Setup Completo · Como ter o Claude como seu copiloto</span>
+    <span class="topbar-right">Tutorial #00 · do zero ao ar</span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">Tutorial #00 — Versão completa</span>
+        <h1>Setup<br>do zero.</h1>
+      </div>
+      <div>
+        <p class="lead">Você nunca usou Claude. Não tem GitHub, não tem Vercel, nem sabe o que é um MCP. Tudo bem. Esse guia te leva do "nunca abri" ao "tenho um dashboard automático online" em uma tarde.</p>
+        <p class="byline">Documentado por · Gabriella Veras · 04 / 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEASER BAND -->
+<section class="band">
+  <div class="container">
+    <div class="band-grid">
+      <div class="band-item">
+        <span class="band-label">Tempo total</span>
+        <span class="band-num">≈ 2<small>h</small></span>
+        <span class="band-ctx">com pausas pra café · do nada absoluto até dashboard publicado.</span>
+      </div>
+      <div class="band-item">
+        <span class="band-label">Custo</span>
+        <span class="band-num">R$ 0</span>
+        <span class="band-ctx">tudo funciona nos planos gratuitos · GitHub, Vercel, Anthropic.</span>
+      </div>
+      <div class="band-item">
+        <span class="band-label">Conhecimento técnico</span>
+        <span class="band-num">0</span>
+        <span class="band-ctx">não precisa programar · o Claude faz · você só pede.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- O QUE VOCÊ VAI TER -->
+<section class="block">
+  <div class="container">
+    <div class="block-head">
+      <div>
+        <span class="block-num">— Seção 01</span>
+        <h2>O que você<br>vai ter no final.</h2>
+      </div>
+      <p class="intro">Antes de instalar nada, entenda onde isso vai te levar. O Claude vira uma camada acima das suas ferramentas — ele não substitui Asana ou Calendar, ele costura tudo e te entrega o que importa.</p>
+    </div>
+    <div class="outcomes">
+      <div class="outcome">
+        <span class="tag">— Diário</span>
+        <h3>Briefing matinal automático</h3>
+        <p>Todo dia, no horário que você escolher, ele puxa suas tarefas, reuniões, emails e mensagens, filtra ruído e te entrega um resumo do dia — sem você pedir.</p>
+      </div>
+      <div class="outcome">
+        <span class="tag">— Compartilhável</span>
+        <h3>Dashboard online</h3>
+        <p>Um site editorial publicado num link permanente, com senha. Você manda pra quem precisa — gerente, time, cliente — e essa pessoa acompanha sua carga.</p>
+      </div>
+      <div class="outcome">
+        <span class="tag">— Inteligência</span>
+        <h3>Cruzamentos invisíveis</h3>
+        <p>Ele liga "fulana te pediu retorno no Slack" com a tarefa "FUP fulana" no Asana. Conexões que você sozinha não enxergaria.</p>
+      </div>
+      <div class="outcome">
+        <span class="tag">— Persistência</span>
+        <h3>Memória durável</h3>
+        <p>Você não precisa se apresentar de novo toda vez. O Claude lembra: seu cargo, seus projetos, pessoas-chave, convenções. Cada conversa nova já começa te conhecendo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRÉ-REQUISITOS -->
+<section class="block">
+  <div class="container">
+    <div class="block-head">
+      <div>
+        <span class="block-num">— Seção 02</span>
+        <h2>O que você<br>precisa antes.</h2>
+      </div>
+      <p class="intro">Lista curta. Provavelmente você já tem quase tudo — só falta talvez criar duas contas que ainda não fazem parte do seu dia a dia.</p>
+    </div>
+    <ul class="check-list">
+      <li><span class="num">— 01</span><span class="name">Computador<small>Mac, Windows ou Linux · com internet</small></span><span class="status">você já tem</span></li>
+      <li><span class="num">— 02</span><span class="name">Um email funcional<small>pessoal ou trabalho · pra criar as contas</small></span><span class="status">você já tem</span></li>
+      <li><span class="num">— 03</span><span class="name">~2 horas livres<small>pode parcelar em 2-3 sessões</small></span><span class="status">programe</span></li>
+      <li><span class="num">— 04</span><span class="name">Disposição pra clicar<small>vai ter momento que você só clica e segue</small></span><span class="status">essencial</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SETUP STEPS -->
+<section class="block">
+  <div class="container">
+    <div class="block-head">
+      <div>
+        <span class="block-num">— Seção 03</span>
+        <h2>Setup completo<br>em dez movimentos.</h2>
+      </div>
+      <p class="intro">Cada passo é mais ou menos independente. Faça do começo ao fim numa tarde, ou parcele em 2-3 sessões. O Claude faz o trabalho pesado — você só responde o que ele pedir.</p>
+    </div>
+
+    <div class="steps">
+
+      <!-- STEP 01 -->
+      <div class="step">
+        <div class="step-meta">
+          <span class="step-num">— 01</span>
+          <span class="step-time">≈ 5 min</span>
+        </div>
+        <div>
+          <h3>Criar sua conta<br>na Anthropic.</h3>
+          <p>A Anthropic é a empresa que faz o Claude. Sua conta lá é o que dá acesso a todas as ferramentas. Plano gratuito atende tranquilamente esse setup inteiro.</p>
+          <div class="dl-grid">
+            <div class="dl">
+              <span class="dl-os">— Criar conta</span>
+              <a class="dl-link" href="https://claude.ai/signup" target="_blank" rel="noopener">claude.ai/signup</a>
+              <div class="dl-meta">email + senha, ou Google</div>
+            </div>
+          </div>
+          <p>Faça o cadastro com email pessoal ou de trabalho — qualquer um vale. Confirme o email se for pedido. Pronto.</p>
+        </div>
+      </div>
+
+      <!-- STEP 02 -->
+      <div class="step">
+        <div class="step-meta">
+          <span class="step-num">— 02</span>
+          <span class="step-time">≈ 5 min</span>
+        </div>
+        <div>
+          <h3>Criar sua conta<br>no GitHub.</h3>
+          <p>GitHub é onde os arquivos do seu dashboard vão morar — pense como uma pasta na nuvem que tem histórico de tudo. Não precisa entender git pra usar, o Claude cuida.</p>
+          <div class="dl-grid">
+            <div class="dl">
+              <span class="dl-os">— Criar conta</span>
+              <a class="dl-link" href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a>
+              <div class="dl-meta">email + nome de usuário</div>
+            </div>
+          </div>
+          <p>Escolha um <strong>nome de usuário</strong> simples e profissional — vai aparecer nos links públicos. Plano gratuito é mais que suficiente.</p>
+          <div class="note"><strong>Importante</strong>guarde bem o nome de usuário e o email que você cadastrou. Depois eles serão usados pelo Claude pra "assinar" os commits — e GitHub é chato com isso.</div>
+        </div>
+      </div>
+
+      <!-- STEP 03 -->
+      <div class="step">
+        <div class="step-meta">
+          <span class="step-num">— 03</span>
+          <span class="step-time">≈ 3 min</span>
+        </div>
+        <div>
+          <h3>Criar sua conta<br>na Vercel.</h3>
+          <p>Vercel é onde seu dashboard fica publicado — uma "casa" pública na internet pra ele morar. Você ganha uma URL tipo <code class="inline">meu-site.vercel.app</code>. De graça, sem limite de uso pessoal.</p>
+          <div class="dl-grid">
+            <div class="dl">
+              <span class="dl-os">— Criar conta</span>
+              <a class="dl-link" href="https://vercel.com/signup" target="_blank" rel="noopener">vercel.com/signup</a>
+              <div class="dl-meta">use o "Continue with GitHub"</div>
+            </div>
+          </div>
+          <p>Cadastre conectando com sua conta do GitHub recém-criada — vai facilitar muito o passo de deploy depois. Selecione o plano <strong>Hobby</strong> (gratuito).</p>
+        </div>
+      </div>
+
+      <!-- STEP 04 -->
+      <div class="step">
+        <div class="step-meta">
+          <span class="step-num">— 04</span>
+          <span class="step-time">≈ 10 min</span>
+        </div>
+        <div>
+          <h3>Instalar o<br>Claude Code.</h3>
+          <p>O Claude tem duas faces: o <strong>claude.ai</strong> (que você usa no navegador) e o <strong>Claude Code</strong> (um app instalado no computador que tem mais poder — pode mexer em arquivos, rodar comandos, automatizar). Pra esse setup você precisa do segundo.</p>
+          <div class="dl-grid">
+            <div class="dl">
+              <span class="dl-os">— Mac · Windows · Linux</span>
+              <a class="dl-link" href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a>
+              <div class="dl-meta">instalador oficial · ~150 MB</div>
+            </div>
+            <div class="dl">
+              <span class="dl-os">— Documentação</span>
+              <a class="dl-link" href="https://docs.claude.com/claude-code" target="_blank" rel="noopener">docs.claude.com</a>
+              <div class="dl-meta">guia de uso · referência</div>
+            </div>
+          </div>
+          <p>Baixe o instalador pra seu sistema, instale como qualquer outro programa, abra. Na primeira execução ele vai pedir pra você fazer login — use a conta Anthropic do passo 01.</p>
+        </div>
+      </div>
+
+      <!-- STEP 05 -->
+      <div class="step">
+        <div class="step-meta">
+          <span class="step-num">— 05</span>
+          <span class="step-time">≈ 20 min</span>
+        </div>
+        <div>
+          <h3>Conectar suas<br>ferramentas.</h3>
+          <p>MCP é o "encaixe" que liga o Claude às suas ferramentas. Pense como tomadas — você pluga o Asana, pluga o Slack, e a partir dali o Claude pode ler/escrever em cada um.</p>
+          <p>Dentro do Claude Code, procure no menu <strong>Settings → Connectors</strong> (ou painel "MCP", dependendo da versão). Pra cada serviço abaixo, clique em <strong>Connect</strong>, vai abrir uma janela do navegador pra você autorizar. Faz isso pra todos:</p>
+          <div class="mcp-grid">
+            <div class="mcp"><span class="mcp-num">01</span><span class="mcp-name">Asana<small>tarefas, projetos, prazos · só se você usa</small></span></div>
+            <div class="mcp"><span class="mcp-num">02</span><span class="mcp-name">Slack<small>DMs, threads, menções · só se você usa</small></span></div>
+            <div class="mcp"><span class="mcp-num">03</span><span class="mcp-name">Google Calendar<small>reuniões, blocos, convites</small></span></div>
+            <div class="mcp"><span class="mcp-num">04</span><span class="mcp-name">Gmail<small>threads, drafts, labels</small></span></div>
+            <div class="mcp"><span class="mcp-num">05</span><span class="mcp-name">Chrome (Claude in Chrome)<small>extensão · navegar e clicar em sites</small></span></div>
+            <div class="mcp"><span class="mcp-num">06</span><span class="mcp-name">GitHub<small>onde o código mora</small></span></div>
+            <div class="mcp"><span class="mcp-num">07</span><span class="mcp-name">Vercel<small>onde o dashboard fica online</small></span></div>
+          </div>
+          <div class="note"><strong>Confira</strong>depois de conectar, peça pro Claude no chat: <em>"você consegue ver meu Asana? lista 3 tarefas pra testar."</em> Se ele responder com tarefas reais, está funcionando.</div>
+        </div>
+      </div>
+
+      <!-- STEP 06 -->
+      <div class="step">
+        <div class="step-meta">
+          <span class="step-num">— 06</span>
+          <span class="step-time">≈ 5 min</span>
+        </div>
+        <div>
+          <h3>Apresentar-se<br>ao Claude.</h3>
+          <p>Comece a primeira conversa de um jeito que ele te conheça. Não basta perguntar coisa direto — apresente-se, fale o que faz, qual o seu objetivo. Isso muda a qualidade de tudo daqui pra frente.</p>
+          <div class="prompt">
+            <span class="prompt-tag">copie · cole</span>
+            Boa tarde! Estou começando a usar o Claude e quero te apresentar minha rotina. Sou [seu nome], [seu cargo] na [sua empresa]. Trabalho com [áreas principais]. Pode me ajudar a configurar um ambiente otimizado pra minha rotina?
+          </div>
+          <p>Ele vai te fazer perguntas sobre função, projetos típicos, ferramentas. Responda honestamente — quanto mais ele souber, melhor.</p>
+          <div class="note"><strong>Dica de ouro</strong>quando ele te pedir pra confirmar algo importante (cargo, foco, pessoas-chave), peça: <em>"salva isso na memória"</em>. A partir dali, toda conversa nova já abre te conhecendo. Vai economizar muito contexto.</div>
+        </div>
+      </div>
+
+      <!-- STEP 07 -->
+      <div class="step">
+        <div class="step-meta">
+          <span class="step-num">— 07</span>
+          <span class="step-time">≈ 2 min</span>
+        </div>
+        <div>
+          <h3>Pedir o primeiro<br>briefing real.</h3>
+          <p>Hora da prova: descobrir se o Claude está mesmo enxergando seus dados. Use um pedido simples e direto:</p>
+          <div class="prompt">
+            <span class="prompt-tag">copie · cole</span>
+            Me surpreenda: cruze meu Asana e meu Slack e me dá um resumo do meu dia — atrasadas, hoje, amanhã, e onde alguém está esperando minha resposta.
+          </div>
+          <p>Em alguns segundos ele te entrega um briefing com prazos, conexões e padrões. Esse é o momento mágico: pela primeira vez tudo está num só lugar, em texto curado.</p>
+        </div>
+      </div>
+
+      <!-- STEP 08 -->
+      <div class="step">
+        <div class="step-meta">
+          <span class="step-num">— 08</span>
+          <span class="step-time">≈ 5 min</span>
+        </div>
+        <div>
+          <h3>Pedir uma versão<br>visual em HTML.</h3>
+          <p>Texto é bom, mas dashboard é melhor — especialmente se você quiser compartilhar. Peça assim:</p>
+          <div class="prompt">
+            <span class="prompt-tag">copie · cole</span>
+            Cria um dashboard visual editorial em HTML e CSS com esses dados — tipografia bonita, layout limpo, sem framework. Posso ver no preview antes de publicar?
+          </div>
+          <p>Ele desenha o site inteiro: tipografia, paleta, layout, ilustrações. Você vê o resultado no <em>preview panel</em> ao lado, ao vivo. Não gostou de algo? <em>"muda a cor de fundo pra mais clara"</em> e ele atualiza na hora.</p>
+        </div>
+      </div>
+
+      <!-- STEP 09 -->
+      <div class="step">
+        <div class="step-meta">
+          <span class="step-num">— 09</span>
+          <span class="step-time">≈ 25 min</span>
+        </div>
+        <div>
+          <h3>Publicar online —<br>GitHub + Vercel.</h3>
+          <p>É aqui que tudo se conecta. O dashboard sai do seu computador e vai pro mundo. Etapa por etapa:</p>
+          <p><strong>9a · Criar repositório no GitHub</strong></p>
+          <ul>
+            <li>Vá em <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a></li>
+            <li>Nome: qualquer um, sem espaço (ex: <code class="inline">meu-dashboard</code>)</li>
+            <li>Selecione <strong>Private</strong> (recomendado se tem dados reais)</li>
+            <li><strong>NÃO marque</strong> "Add README" nem ".gitignore" — Claude já cuida disso</li>
+            <li>Clique em <em>Create repository</em></li>
+            <li>Copie a URL que aparece e cole no chat do Claude — ele faz o push</li>
+          </ul>
+          <p><strong>9b · Conectar Vercel ao seu GitHub</strong></p>
+          <ul>
+            <li>Volte ao chat e diga: <em>"agora publica isso na Vercel pra mim"</em></li>
+            <li>Ele vai navegar até a Vercel e configurar tudo</li>
+            <li>Vai pedir pra você instalar o "Vercel" como GitHub App — só faça uma vez</li>
+          </ul>
+          <div class="note"><strong>Popups bloqueados? Acontece</strong>quando o Claude tenta clicar em botões que abrem OAuth, o Chrome bloqueia popup. Ele vai te avisar: "clica você mesma uma vez no botão X". Faça e siga — depois flui normal.</div>
+          <div class="note"><strong>Email do commit precisa casar com GitHub</strong>se a Vercel reclamar que o deploy foi <em>Blocked</em> por "commit email não casa", o Claude já sabe a solução: usar <code class="inline">seu-username@users.noreply.github.com</code> como email de commit. Funciona sempre.</div>
+          <p>Em ~30 segundos depois do Deploy, você ganha um link tipo <code class="inline">meu-dashboard.vercel.app</code> — esse é o link que você manda pra todo mundo.</p>
+        </div>
+      </div>
+
+      <!-- STEP 10 -->
+      <div class="step">
+        <div class="step-meta">
+          <span class="step-num">— 10</span>
+          <span class="step-time">≈ 5 min</span>
+        </div>
+        <div>
+          <h3>Configurar o<br>auto-update diário.</h3>
+          <p>Pra não ter que pedir update manualmente todo dia, o Claude tem um agendador embutido. Peça assim:</p>
+          <div class="prompt">
+            <span class="prompt-tag">copie · cole</span>
+            Configura uma rotina diária às 6:30 da manhã que regenera o dashboard com dados frescos do dia, faz commit no GitHub e deixa o Vercel redeployar sozinho.
+          </div>
+          <ul>
+            <li>Ele cria a rotina como uma <em>scheduled task</em> local — sobrevive entre sessões</li>
+            <li>Procure pelo painel <strong>Scheduled</strong> na barra lateral do Claude</li>
+            <li>Clique em <strong>"Run now"</strong> uma vez pra pré-aprovar todos os tools que ela usa</li>
+          </ul>
+          <div class="note"><strong>Por que "Run now" antes</strong>na primeira execução, alguns conectores pedem aprovação. Se você roda manualmente uma vez e aprova, as próximas rodam silenciosas, sem te interromper às 6:30 da manhã.</div>
+          <p>Pronto. Seu dashboard agora atualiza sozinho todo dia, sem você precisar mexer em nada.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="block">
+  <div class="container">
+    <div class="block-head">
+      <div>
+        <span class="block-num">— Seção 04</span>
+        <h2>Cuidados que<br>fazem diferença.</h2>
+      </div>
+      <p class="intro">Detalhes que descobrimos durante o setup real e que você provavelmente também vai precisar lembrar.</p>
+    </div>
+    <div class="tips">
+      <div class="tip">
+        <span class="tag">— Privacidade</span>
+        <h4>Use cores no Calendar para separar pessoal de trabalho</h4>
+        <p>O Claude consegue filtrar eventos por cor. Convenção: <strong>azul (default) = trabalho</strong>, rosa = pessoal, laranja = médico, verde = feriado. Defina sua convenção uma vez e diga ao Claude.</p>
+      </div>
+      <div class="tip">
+        <span class="tag">— Privacidade</span>
+        <h4>Coloque senha no dashboard antes de compartilhar</h4>
+        <p>Mesmo com link "secreto", uma camada de senha protege contra acidentes. O Claude implementa um <strong>password gate com hash SHA-256 + salt</strong> — sua senha nunca aparece em texto no código.</p>
+      </div>
+      <div class="tip">
+        <span class="tag">— Convenção</span>
+        <h4>Tags no Asana ajudam a filtrar</h4>
+        <p>Se você mistura pessoal e profissional no Asana (igual quase todo mundo), use uma seção <code class="inline">[PESSOAL]</code> ou tags. Diga ao Claude — ele exclui essas tarefas das visões manager-facing.</p>
+      </div>
+      <div class="tip">
+        <span class="tag">— Memória</span>
+        <h4>Salve o setup na memória pra não repetir</h4>
+        <p>Sempre que aprender algo importante (linha de produto, time, convenções), peça <em>"salva isso na memória"</em>. Em conversas futuras o Claude já abre te conhecendo, e isso economiza muito contexto.</p>
+      </div>
+      <div class="tip">
+        <span class="tag">— Aprovações</span>
+        <h4>Popup blockers vão atrapalhar uma vez</h4>
+        <p>Quando o Claude tenta abrir popups OAuth automaticamente, o Chrome bloqueia. Quando isso acontecer, ele te pede pra <strong>clicar manualmente uma vez</strong>. Não é bug — é o navegador exigindo gesto humano.</p>
+      </div>
+      <div class="tip">
+        <span class="tag">— Compartilhamento</span>
+        <h4>Use a URL de produção, não a de deploy</h4>
+        <p>Cada commit gera uma URL única (<code class="inline">projeto-abc123.vercel.app</code>). Pra compartilhar use a URL <strong>de produção</strong> (<code class="inline">projeto.vercel.app</code>) — sempre aponta pra última versão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATALHO -->
+<section class="block">
+  <div class="container">
+    <div class="block-head">
+      <div>
+        <span class="block-num">— Seção 05</span>
+        <h2>O atalho.</h2>
+      </div>
+      <p class="intro">Se você quer rodar o setup sem ler nada depois das contas criadas, é literalmente isso. Sete prompts colados em sequência.</p>
+    </div>
+    <div class="code">
+<span class="code-tag">terminal · 7 prompts</span><span class="comment"># 01 — Apresentação</span>
+"Oi! Sou [nome], [cargo] em [empresa]. Pode me ajudar a configurar um ambiente otimizado?"
+
+<span class="comment"># 02 — Teste de conexão</span>
+"Você consegue ver meu Asana e meu Slack?"
+
+<span class="comment"># 03 — Briefing</span>
+"Cruze Asana e Slack e me dá um resumo do meu dia."
+
+<span class="comment"># 04 — Dashboard visual</span>
+"Cria uma versão visual disso em HTML editorial."
+
+<span class="comment"># 05 — Publicar</span>
+<span class="accent">→ crie repo em github.com/new</span>
+<span class="accent">→ cole URL no chat</span>
+<span class="accent">→ "Publica isso na Vercel pra mim"</span>
+
+<span class="comment"># 06 — Auto-update</span>
+"Configura uma rotina diária às 6:30am que atualiza esse dashboard sozinho."
+
+<span class="comment"># 07 — Pré-aprovação</span>
+<span class="accent">→ painel "Scheduled" → "Run now"</span></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <span class="kicker">— A última coisa</span>
+    <div class="cta-grid">
+      <h2>O Claude funciona<br><em>melhor</em> quando ele<br>conhece <em>você</em>.</h2>
+      <div class="summary">
+        <div><span>Tempo total</span><span>≈ 2h</span></div>
+        <div><span>Contas criadas</span><span>3</span></div>
+        <div><span>Sistemas integrados</span><span>7</span></div>
+        <div><span>Linhas de código</span><span>0</span></div>
+        <div><span>Custo</span><span>R$ 0 · planos free</span></div>
+      </div>
+    </div>
+    <svg class="cta-sketch" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M 8 40 Q 14 32 22 36 Q 26 28 36 32 Q 42 24 50 30 Q 56 20 66 28 Q 72 22 84 30 Q 90 30 92 38" stroke="#0A0A0A" stroke-width="0.8" stroke-linecap="round" fill="none"/>
+      <path d="M 30 30 L 33 25 M 50 30 L 52 24 M 70 28 L 72 22" stroke="#0A0A0A" stroke-width="0.7" stroke-linecap="round"/>
+      <circle cx="48" cy="30" r="0.7" fill="#0A0A0A"/>
+    </svg>
+    <span class="cta-mark">— Setup #00 / 04 · 2026</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <b>Documento</b>
+        Setup completo · publicado 04.2026<br>Para quem está começando do zero
+      </div>
+      <div>
+        <b>Autoria</b>
+        Gabriella Veras · Coord. Marketing Zerezes<br>Documentado com Claude
+      </div>
+      <div>
+        <b>Distribuição</b>
+        Compartilhado entre amigos<br>Replique à vontade
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
